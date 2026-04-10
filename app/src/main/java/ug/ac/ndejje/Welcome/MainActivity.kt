@@ -1,4 +1,4 @@
-package ug.ac.ndejje.welcome
+package ug.ac.ndejje.Welcome
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -30,7 +30,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import ug.ac.ndejje.Welcome.R
 import ug.ac.ndejje.Welcome.ui.theme.NdejjeWelcomeAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -47,7 +46,6 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun StudentInfo() {
-
     Column (
         modifier = Modifier.padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -78,13 +76,11 @@ fun StudentInfo() {
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary
         )
-        //
         HorizontalDivider(
-            modifier = Modifier.padding(vertical = 12.dp, horizontal =24.dp),
+            modifier = Modifier.padding(vertical = 12.dp, horizontal = 24.dp),
             thickness = 1.dp,
             color = MaterialTheme.colorScheme.outlineVariant
         )
-        
         Row {
             Text(
                 text = "REGNO.:",
