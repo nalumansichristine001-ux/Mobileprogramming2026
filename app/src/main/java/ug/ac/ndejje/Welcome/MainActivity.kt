@@ -78,11 +78,13 @@ fun StudentInfo() {
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary
         )
+        //
         HorizontalDivider(
             modifier = Modifier.padding(vertical = 12.dp, horizontal =24.dp),
             thickness = 1.dp,
             color = MaterialTheme.colorScheme.outlineVariant
         )
+        
         Row {
             Text(
                 text = "REGNO.:",
