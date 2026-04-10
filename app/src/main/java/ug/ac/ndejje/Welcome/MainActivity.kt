@@ -1,4 +1,4 @@
-package ug.ac.ndejje.Welcome
+package ug.ac.ndejje.welcome
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,6 +20,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +32,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ug.ac.ndejje.Welcome.R
 import ug.ac.ndejje.Welcome.ui.theme.NdejjeWelcomeAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,16 +41,32 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NdejjeWelcomeAppTheme {
-                StudentIdCard()
+                val student = Student(
+                    name = "NALUMANSI CHRISTINE",
+                    regNo = "24/2/314/D/683",
+                    course = "BCS in Information Technology"
+                )
+                
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        StudentIdCard(student)
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-fun StudentInfo() {
+fun StudentInfo(student: Student) {
     Column (
-        modifier = Modifier.padding(10.dp),
+        modifier = Modifier.padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
         Box {
@@ -56,32 +75,36 @@ fun StudentInfo() {
                 contentDescription = "student_photo",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
+                    .size(200.dp)
                     .clip(RoundedCornerShape(percent = 10))
             )
             Image(
                 painter = painterResource(R.drawable.ndu_logo),
-                contentDescription = null,
-                modifier = Modifier.size(80.dp).align(Alignment.BottomEnd).padding(4.dp)
+                contentDescription = "University Logo",
+                modifier = Modifier
+                    .size(60.dp)
+                    .align(Alignment.BottomEnd)
+                    .padding(4.dp)
             )
         }
         Spacer(Modifier.height(16.dp))
         Text(
-            text = "NALUMANSI CHRISTINE",
+            text = student.name,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "BCS in Information Technology",
+            text = student.course,
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.primary
+            color = MaterialTheme.colorScheme.secondary
         )
         HorizontalDivider(
             modifier = Modifier.padding(vertical = 12.dp, horizontal = 24.dp),
             thickness = 1.dp,
             color = MaterialTheme.colorScheme.outlineVariant
         )
-        Row {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = "REGNO.:",
                 style = MaterialTheme.typography.labelLarge,
@@ -89,7 +112,7 @@ fun StudentInfo() {
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
-                text = "24/2/314/D/683",
+                text = student.regNo,
                 style = MaterialTheme.typography.bodyLarge,
                 fontFamily = FontFamily.Monospace
             )
@@ -98,7 +121,7 @@ fun StudentInfo() {
 }
 
 @Composable
-fun StudentIdCard() {
+fun StudentIdCard(student: Student) {
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
@@ -108,7 +131,7 @@ fun StudentIdCard() {
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
         )
     ) {
-        StudentInfo()
+        StudentInfo(student)
     }
 }
 
@@ -119,6 +142,16 @@ fun StudentIdCard() {
 @Composable
 fun NdejjePreview() {
     NdejjeWelcomeAppTheme {
-        StudentIdCard()
+        val student = Student(
+            name = "NALUMANSI CHRISTINE",
+            regNo = "24/2/314/D/683",
+            course = "BCS in Information Technology"
+        )
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            StudentIdCard(student)
+        }
     }
 }
